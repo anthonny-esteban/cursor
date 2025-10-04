@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Quieres salir conmigo?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #fefefe;
+    }
+    h1 {
+      font-size: 2em;
+      color: #333;
+    }
+    .botones {
+      margin-top: 30px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      margin: 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+    #si {
+      background-color: #4CAF50;
+      color: white;
+    }
+    #no {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+    }
+    #mensaje {
+      margin-top: 40px;
+      font-size: 1.5em;
+      color: #4CAF50;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>¿Quieres salir conmigo?</h1>
+  <div class="botones">
+    <button id="si">Sí</button>
+    <button id="no">No</button>
+  </div>
+  <div id="mensaje"></div>
+
+  <script>
+    const btnNo = document.getElementById("no");
+    const btnSi = document.getElementById("si");
+    const mensaje = document.getElementById("mensaje");
+
+    // Mueve el botón "No" a una posición aleatoria
+    btnNo.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+      const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+      btnNo.style.left = `${x}px`;
+      btnNo.style.top = `${y}px`;
+    });
+
+    // Muestra el mensaje al hacer clic en "Sí"
+    btnSi.addEventListener("click", () => {
+      mensaje.textContent = "¡Sabía que aceptarías! 😊";
+    });
+  </script>
+
+</body>
+</html>
